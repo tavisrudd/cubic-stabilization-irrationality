@@ -120,6 +120,15 @@ nix shell nixpkgs#singular -c uv run --with sympy==1.14.0 python3 \
 - `LICENSE` — CC BY 4.0 license;
 - `flake.nix` and `flake.lock` — pinned standalone build environment.
 
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with proof
+exploration, literature research, exact computation, verification, and
+manuscript drafting and revision. The author checked the resulting arguments,
+computations, code, and cited sources, reviewed and edited all AI-assisted
+material, and assumes responsibility for all content.
+
 ## Citation
 
 No archival DOI is claimed for this revision. The `.zenodo.json` file prepares
