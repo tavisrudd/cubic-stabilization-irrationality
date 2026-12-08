@@ -133,8 +133,8 @@ material, and assumes responsibility for all content.
 
 ## Citation
 
-No archival DOI is claimed for this revision. The `.zenodo.json` file prepares
-the metadata for a new deposit; it does not create or update a Zenodo record.
+The version-independent Zenodo concept DOI for all versions is
+[`10.5281/zenodo.21937490`](https://doi.org/10.5281/zenodo.21937490).
 
 ## License
 
