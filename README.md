@@ -1,5 +1,7 @@
 # Two-Variable Rationalization and Sharp Stabilization of Cubic Threefolds
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21937490-blue.svg)](https://doi.org/10.5281/zenodo.21937490) · Originally published 2026-08-14 ([10.5281/zenodo.21937491](https://doi.org/10.5281/zenodo.21937491))
+
 [**Open the manuscript (PDF) →**](cubic_stabilization_irrationality.pdf) · [Referee guide](REVIEWER_GUIDE.md)
 
 [Literature comparison and qualified novelty ledger](LITERATURE.md), rows

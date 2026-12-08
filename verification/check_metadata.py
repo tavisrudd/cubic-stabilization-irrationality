@@ -50,7 +50,8 @@ assert {item["identifier"] for item in zenodo["related_identifiers"]} == {
 }
 assert "cubic threefolds" in zenodo["keywords"]
 assert "levels of stable rationality" in zenodo["keywords"]
-assert "https://doi.org/10.5281/zenodo.21937490" not in readme
+assert "https://doi.org/10.5281/zenodo.21937490" in readme
+assert "https://doi.org/10.5281/zenodo.21937491" in readme
 assert re.search(r"No archival DOI is claimed for this\s+revision\.", readme)
 assert "(cubic_stabilization_irrationality.pdf)" in readme
 for relative in (
