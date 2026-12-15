@@ -16,6 +16,7 @@
           base = with pkgs; [ python3 uv gnumake texlive.combined.scheme-full git coreutils ];
         in {
           default = pkgs.mkShell { packages = base; };
+          visual = pkgs.mkShell { packages = base ++ [ pkgs.poppler-utils ]; };
           manuscript = pkgs.mkShell { packages = base; };
         });
     };

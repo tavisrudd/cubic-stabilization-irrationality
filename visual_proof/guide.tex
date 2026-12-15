@@ -1,0 +1,521 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Why two variables suffice},
+ pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Two-Variable Rationalization and Sharp Stabilization of Cubic Threefolds}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/cubic-stabilization-irrationality}{\mono{github.com/tavisrudd/cubic-stabilization-irrationality}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{diagstyle/.style={secondary,dash dot,line width=1pt},axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\A}{\mathbf A}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\X}{\mathcal X}
+\newcommand{\wt}[1]{\mathsf{#1}}
+% Project the three outgoing negative coordinate axes from 111.
+\newcommand{\corner}{
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (3.25,.6);
+ \coordinate (C) at (-2.35,1.7);
+ \coordinate (D) at (-.65,-2.15);
+ \draw[other] (B)--(C)--(D)--cycle;
+ \foreach \n in {B,C,D}{
+  \draw[solidline,->,shorten >=6pt] (A)--(\n);
+  \fill[blue] (\n) circle(2.6pt);}
+ \fill[red] (A) circle(3pt);
+ \node[below right=2pt] at (A) {$\wt{111}$};
+ \node[right=3pt] at (B) {$\wt{011}$};
+ \node[above=3pt] at (C) {$\wt{101}$};
+ \node[below=3pt] at (D) {$\wt{110}$};}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / CUBIC THREEFOLDS}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Why two variables\\suffice\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to a family of cubic threefolds\\
+whose sharp stabilization level is two\par}
+\vspace{27pt}
+{\sizeat{13}{16}Two-Variable Rationalization and Sharp\\Stabilization of Cubic Threefolds\par}
+\vspace{10pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1.55cm,y=1.55cm,>=Stealth,line cap=round]
+\corner
+\end{tikzpicture}
+\par\vspace{12pt}\raggedright
+\captionline{\argumentlabel{illustration}\quad Start at $(1,1,1)$.
+Each arrow changes just one digit. These three unit steps will remove
+three of five torus parameters. The projection preserves the labels
+and edges of the tetrahedron, but distorts lengths and angles.}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{THE GENERIC SURFACE}{Trade one cubic for two quadrics}
+{Take a smooth member of the family below over a field $k$ of characteristic zero. Project to $[x:y]$ and work over the field $F=k(a)$, where $a=x/y$.}
+\begin{panel}
+\sub{Keep the slope fixed}{local argument}
+In $\PP^4$ with coordinates $[x:y:z:u:v]$, let $\X_B$ have equation
+\[
+\begin{aligned}
+ &(z-x)u^2+6yuv+3(z+x)v^2-z^3\\
+ &\qquad +\tfrac34(x^2+3y^2)z+B(x,y)=0,\\
+ & B(x,y)=\lambda x^3+\mu x^2y+\nu y^3 .
+\end{aligned}
+\]
+\begin{fig}
+\draw[axis] (1,1)--(11.4,1) node[right] {$x$};
+\draw[axis] (2,.3)--(2,5) node[above] {$y$};
+\foreach \m in {.25,.85,2.5}{
+ \draw[secondary,densely dashed] (2,1)--({2+3.4*\m},4.4);}
+\draw[solidline] (2,1)--(7.1,4.4) node[right] {$x=ay$};
+\draw[other] (2,3.4)--(5.6,3.4)--(5.6,1);
+\fill[red] (5.6,3.4) circle(2.7pt) node[right=7pt] {$(aw,w)$};
+\node[left] at (2,3.4) {$w$};
+\node[below] at (5.6,1) {$aw$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad A plane of representatives
+for the first two coordinates. On one ray write $y=w$ and $x=aw$.
+The other three coordinates are omitted.}
+\vspace{8pt}
+
+Set $A=a^2+3$ and $\beta=B(a,1)$. Then $B(aw,w)=\beta w^3$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Introduce a coordinate that cancels}{local argument}
+Add $h$ and impose $Q_1=Q_2=0$ on $[u:v:w:z:h]$.
+Multiply the first row by $w$ and the second by $z$.
+\begin{fig}
+\node at (6,4.65) {$Q_1=-au^2+6uv+3av^2+\beta w^2\ {\color{red}-zh}$};
+\node at (6,3.78) {$Q_2=u^2+3v^2+\tfrac34Aw^2-z^2\ {\color{blue}+wh}$};
+\draw[axis] (4,3.18)--(4,2.15) node[midway,left] {$\times w$};
+\draw[axis] (8,3.18)--(8,2.15) node[midway,right] {$\times z$};
+\node[red] at (4,1.75) {$-wzh$};
+\node[blue] at (8,1.75) {$+zwh$};
+\draw[secondary] (4,1.25)--(4,1)--(8,1)--(8,1.25);
+\node at (6,.6) {$0$};
+\end{fig}
+\captionline{The sum $wQ_1+zQ_2$ is exactly the cubic with $x=aw$
+and $y=w$. Every surviving term can be read from the two rows.}
+\vspace{9pt}
+
+On $w\ne0$ the second row recovers $h$ uniquely, so this gives
+a birational model $S$ of the generic surface. The new coordinate
+also gives an $F$-point on $S$ at $[0:0:0:0:1]$.
+\end{panel}
+\takeaway{If two variables rationalize $S$ over $k(a)$, putting the free parameter $a$ back rationalizes $\X_B$ with the same two variables.}
+
+\plate{2}{FIVE PAIRS OF LINES}{Which exchanges can occur together?}
+{The pencil $Q_1+TQ_2$ detects smoothness. Its five singular members label five pairs of rulings whose Galois action controls the surface.}
+\begin{panel}
+\sub{Separate the five roots}{local argument}
+Section 5 computes the determinant as
+$\tfrac34(T^2-A)c(T)$ with $c(T)=T^3-\tfrac34AT-\beta$.
+Let $s^2=A$ and let $\rho_1,\rho_2,\rho_3$ be the roots of $c$.
+\begin{fig}
+\foreach \x/\t in {1/\rho_1,3/\rho_2,5/\rho_3,8/s,10/{-s}}{
+ \fill[blue] (\x,4.2) circle(2.7pt) node[above=4pt] {$\t$};}
+\draw[secondary] (1,3.8)--(1,3.52)--(5,3.52)--(5,3.8);
+\draw[secondary] (8,3.8)--(8,3.52)--(10,3.52)--(10,3.8);
+\node at (3,2.97) {$\mathrm{disc}(c)$};
+\node at (9,2.97) {$c(s)c(-s)$};
+\node at (3,2.08) {$27(A^3/16-\beta^2)$};
+\node at (9,2.08) {$\beta^2-A^3/16$};
+\draw[secondary] (3,1.57)--(3,1.28)--(9,1.28)--(9,1.57);
+\node[red] at (6,.7) {$A^3\ne(4\beta)^2$};
+\end{fig}
+\captionline{The dots group the roots by factor. The left test
+separates the cubic roots. The right test keeps both $s$ and $-s$
+away from them. The two tests fail together.}
+\vspace{9pt}
+
+At a simple zero of $a^2+3$, the order of $A^3$ is odd. A square
+cannot have that order. Thus the tests pass, $s\ne-s$, and $S$ is a
+smooth quartic del Pezzo surface.
+\end{panel}\hfill
+\begin{panel}
+\sub{Follow an odd permutation}{from the paper}
+Write $d_1=\rho_2-\rho_3$ and cycle the indices for $d_2,d_3$.
+In the conic bundle of \S5 the first three pairs have signs
+$\pm d_i$. The last two have $e_\pm^2=(\pm s-a)c(\pm s)$. Choose signs so that
+$e_+e_-=d_1d_2d_3/3$.
+\begin{fig}
+\foreach \i/\t in {1/\rho_1,2/\rho_2,3/\rho_3,4/s,5/{-s}}{
+ \pgfmathsetmacro{\xx}{2.3*\i-.92}
+ \node at (\xx,4.95) {$\t$};
+ \foreach \y in {4.15,1.55}{
+  \node at (\xx-.48,\y) {$+$};
+  \node at (\xx+.48,\y) {$-$};}
+ \ifnum\i=4
+  \foreach \dx in {-.48,.48}\draw[solidline,->] (\xx+\dx,3.8)--(\xx+\dx,1.92);
+ \else
+  \foreach \dx in {-.48,.48}\draw[highlight,->] (\xx+\dx,3.8)--(\xx-\dx,1.92);
+ \fi}
+\node at (3.68,.65) {three exchanges};
+\node at (9.43,.65) {one exchange};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Realign the columns after
+permuting the roots. An odd permutation reverses all three differences,
+so exactly one of the last two pairs must flip. Either choice works
+for this sign constraint.}
+\vspace{9pt}
+
+The signed action lies in type $I_3$. By Tschinkel--Zhang the Picard
+lattice acquires a permuted basis after adding a permutation lattice.
+This property survives restriction to every subgroup.
+\end{panel}
+\takeaway{The surface has a rational point and a stably permutation Picard lattice, even if the Galois group shrinks.}
+
+\plate{3}{THE CHARACTER LATTICE}{Remove three parameters without taking roots}
+{The projective Cox model $Z$ keeps sixteen coordinates for the exceptional curves of $S$. Its acting torus $T_0$ has rank five after removing common scaling.}
+\begin{panel}
+\sub{Locate the missing lattice point}{local argument}
+Section 3 chooses a saturated rank-three subtorus $T_3$.
+Why insist on saturation? In the type $I_1$ marking the three visible sign
+cocharacters are $011,101,110$, where $011$ means $(0,1,1)$.
+\begin{fig}
+\begin{scope}[shift={(2.0,.94)},x={(2cm,0cm)},y={(1.05cm,1.01cm)},z={(0cm,2.2cm)}]
+\foreach \x in {0,1}\foreach \y in {0,1}{
+ \draw[secondary!70] (\x,\y,0)--(\x,\y,1) (\x,0,\y)--(\x,1,\y) (0,\x,\y)--(1,\x,\y);}
+\foreach \x/\y/\z in {0/0/0,0/1/1,1/0/1,1/1/0}{
+ \fill[blue] (\x,\y,\z) circle (3pt);}
+\foreach \x/\y/\z in {1/0/0,0/1/0,0/0/1,1/1/1}{
+ \draw[red,thick,fill=white] (\x,\y,\z) circle(3pt);}
+\node[left] at (0,0,0) {$\wt{000}$};
+\node[above right] at (1,1,1) {$\wt{111}$};
+\end{scope}
+\node at (9.45,3.57) {$\displaystyle\det\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}=2$};
+\node at (9.45,1.86) {index two};
+\end{fig}
+\captionline{Filled vertices have even coordinate sum. The three
+vectors generate this index-two lattice. Their sum is twice the open
+vertex $111$, so saturation brings it in. The cube is projected.}
+\vspace{8pt}
+
+The redundant parametrization has a kernel of order two.
+The saturated lattice gives the image torus itself, defined over the
+ground field because the type $I_3$ action preserves that lattice.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read the three differences}{local argument}
+In the type $I_3$ character coordinates of \S3, select these four groups of
+Cox generators. Each group has one weight. Galois may permute
+the groups, but it preserves the collection.
+\begin{fig}
+\begin{scope}[shift={(3.4,2.85)},scale=.76]
+\corner
+\end{scope}
+\foreach \y/\lab/\seq in {4.5/011/{L_{13},L_{23},L_{35}},3.3/101/{L_{14},L_{24},L_{45}},2.1/110/{E_1,E_2,E_5},.9/111/{L_{12},L_{15},L_{25}}}{
+ \node at (7.85,\y) {$\wt{\lab}$};
+ \node[anchor=west] at (8.6,\y) {$\seq$};}
+\end{fig}
+\captionline{In this projected tetrahedron, subtract $111$ from
+each other label. The columns are exactly the negatives of the three
+standard basis vectors. Their determinant is $-1$.}
+\vspace{8pt}
+
+Over a splitting field the three character ratios are therefore
+$t_1^{-1},t_2^{-1},t_3^{-1}$. Knowing their values determines a
+unique point of $T_3$. Where do the values come from?
+\end{panel}
+\takeaway{The four weights give three independent ratios and no finite ambiguity.}
+
+\plate{4}{THE ORBIT SECTION}{Make three equations pick one point per general orbit}
+{Choose three hyperplanes through the tangent space at a general smooth point $p$ of $Z$. Require them also to contain the four unused coordinate directions.}
+\begin{panel}
+\sub{Make all four minors nonzero}{from the paper}
+Section 3 chooses a point $x$ where tangent projection is invertible
+locally and evaluation on the four weight components identifies the
+space of allowed equations with $\bar k^4$. In this panel we work
+over a splitting field.
+\begin{fig}
+\foreach \x/\lab in {3/111,5/011,7/101,9/110}
+ \node at (\x,4.9) {$\wt{\lab}$};
+\foreach \i in {1,2,3}{
+ \pgfmathsetmacro{\yy}{4.88-1.22*\i}
+ \node at (1,\yy) {$\lambda_{\i}$};
+ \draw[secondary!65] (2,\yy-.56)--(10,\yy-.56);
+ \node[red] at (3,\yy) {$-1$};
+ \foreach \j in {1,2,3}{
+  \ifnum\i=\j
+   \node[blue] at (3+2*\j,\yy) {$+1$};
+  \else
+   \node[secondary] at (3+2*\j,\yy) {$0$};
+  \fi}}
+\end{fig}
+\captionline{To pass through $x$, a row must sum to zero. These three
+rows form a basis of that hyperplane. Cover any column and the remaining
+determinant is $1$ or $-1$.}
+\vspace{8pt}
+
+The exact tangent-section certificate checks four open sets covering
+all smooth geometric parameters. Section 3 uses density to choose
+$p,x$ over the ground field. The common zero space $\Lambda$
+descends even if these particular rows do not.
+\end{panel}\hfill
+\begin{panel}
+\sub{Move a general point into the section}{local argument}
+For a general $q$ put $A(q)_{ij}=\lambda_i(q_j)$, where $q_j$ is its
+$j$th weight component. The minors stay nonzero on an open set.
+Number the columns $0,1,2,3$ in the order at left.
+\begin{fig}
+\foreach \i in {0,1,2,3}{
+ \pgfmathsetmacro{\xx}{1.5+3*\i}
+ \foreach \j in {0,1,2,3}{
+  \ifnum\i=\j
+   \draw[red,densely dashed] (\xx+.47*\j-.705,3.3)--(\xx+.47*\j-.705,4.8);
+  \else
+   \foreach \k in {0,1,2}
+    \fill[blue] (\xx+.47*\j-.705,3.57+.48*\k) circle(2.3pt);
+  \fi}
+ \node at (\xx,2.8) {$\kappa_{\i}$};}
+\foreach \x/\sgn in {1.5/+,4.5/-,7.5/+,10.5/-}
+ \node at (\x,5.08) {$\sgn$};
+\node at (6,1.33) {$\displaystyle A(q)
+ \begin{pmatrix}\kappa_0\\\kappa_1\\\kappa_2\\\kappa_3\end{pmatrix}=0
+ \qquad t_i^{-1}=\frac{\kappa_i}{\kappa_0}\quad (i=1,2,3)$};
+\end{fig}
+\captionline{Delete the dashed column. Take the determinant of the
+nine remaining entries with the indicated sign. Cofactor expansion
+gives a kernel vector, unique up to a common factor.}
+\vspace{8pt}
+
+Acting by $t$ scales the columns by their characters. Plate 3 gives
+exactly one $t$ making their sum zero. Thus $tq$ belongs to $\Lambda$.
+Galois preserves the incidence and hence its unique solution.
+\end{panel}
+\takeaway{The closure $C$ of these representatives is a model of the quotient $Z/T_3$ over the ground field.}
+
+\plate{5}{THE TWO DESCRIPTIONS}{Why do exactly two torus coordinates remain?}
+{Read the same quotient twice. Tangent projection tells us that it is rational. A section of the universal torsor tells us what it rationalizes.}
+\begin{panel}
+\sub{Project from the tangent space}{local argument}
+The Cox model $Z\subset\PP^{15}$ has dimension seven.
+Tschinkel--Zhang give a birational projection $Z\dashrightarrow\PP^7$
+from $T_pZ$ for general $p$, allowing singularities elsewhere on $Z$.
+\begin{fig}
+\foreach \j in {1,...,16}{
+ \pgfmathsetmacro{\xx}{.62+.7*(\j-1)}
+ \ifnum\j<9
+   \draw[secondary,densely dashed] (\xx,3.65)--(\xx,4.4);
+ \else
+   \draw[solidline] (\xx,3.65)--(\xx,4.4);
+   \ifnum\j<14
+    \draw[solidline] (\xx,1.05)--(\xx,1.8);
+   \else
+    \draw[highlight] (\xx-.14,1.16)--(\xx+.14,1.69) (\xx+.14,1.16)--(\xx-.14,1.69);
+   \fi
+ \fi}
+\node at (3.07,4.96) {tangent directions};
+\node at (8.67,4.96) {eight surviving coordinates};
+\node at (3.07,2.95) {quotient out eight};
+\draw[axis] (8.67,3.37)--(8.67,2.07);
+\node at (3.07,1.46) {impose three equations};
+\node at (7.62,.47) {five left};
+\end{fig}
+\captionline{Use coordinates adapted to the nested linear spaces.
+The centre is the projectivization of an eight-dimensional vector
+space. Since $\Lambda$ contains it, the three equations still cut
+out a $\PP^4$ after projection.}
+\vspace{8pt}
+
+The section $C$ has dimension $7-3=4$ and meets the open of
+invertibility at $x$. Its image is dense in that $\PP^4$.
+Thus $Z/T_3\sim\PP^4$, where $\sim$ denotes birational equivalence.
+\end{panel}\hfill
+\begin{panel}
+\sub{Split before taking the quotient}{from the paper}
+For a smooth quartic del Pezzo surface with a rational point and
+stably permutation Picard lattice, Hilbert 90 gives a rational section
+of the universal torsor. Translation by that section respects the
+action of its rank-six torus $T$ (\S4).
+\begin{fig}
+\foreach \y/\lab in {4.5/{S\times T},2.8/{S\times T_0},1.1/{S\times(T_0/T_3)}}{
+ \node[anchor=east] at (3.77,\y) {$\lab$};
+ \foreach \x in {4.5,5.42}
+  \fill[blue] (\x,\y-.24) rectangle ++(.62,.48);
+ \foreach \x in {6.7,7.62}
+  \draw[red,line width=1pt] (\x,\y-.24) rectangle ++(.62,.48);}
+\foreach \y in {4.5,2.8}
+ \foreach \x in {8.54,9.46,10.38}
+  \draw[secondary] (\x,\y-.24) rectangle ++(.62,.48);
+\draw[secondary,dashed] (11.3,4.26) rectangle ++(.62,.48);
+\node at (5.27,5.12) {surface};
+\node at (9.32,5.12) {torus};
+\node[secondary] at (10.5,3.63) {remove scalar};
+\node[secondary] at (9.76,1.98) {divide by $T_3$};
+\end{fig}
+\captionline{Each rectangle counts one dimension. The middle row is
+birational to $Z$ equivariantly. The last two outlined dimensions
+form a torus, which need not be split over the ground field.}
+\vspace{8pt}
+
+Every two-dimensional torus is rational by Voskresenskii.
+For a nonminimal surface contractions already give rationality.
+Stable rationality supplies the point and lattice hypotheses.
+Thus every stably rational smooth quartic del Pezzo surface in
+characteristic zero becomes rational after product with $\A^2$.
+\end{panel}
+\takeaway{The two descriptions give $S\times\A^2\sim S\times(T_0/T_3)\sim Z/T_3\sim\PP^4$ in the minimal case.}
+
+\plate{6}{THE SHARP LEVEL}{Could a single variable have done the job?}
+{Return to the smooth cubic threefold $\X_B$. By its stabilization level we mean the least $m$ for which $\X_B\times\PP^m$ is rational.}
+\begin{panel}
+\sub{Put the slope back}{local argument}
+The calculation over $F=k(a)$ preserves the base parameter. On
+the left below $S$ contributes two dimensions. The two added
+variables $r_1,r_2$ let us replace the product by four free variables.
+\begin{fig}
+\foreach \y in {4,1.55}{
+ \draw[solidline] (1,\y) circle(11pt);
+ \node at (1,\y) {$a$};}
+\draw[solidline] (2.6,3.54) rectangle (6.55,4.46);
+\node at (4.575,4) {$S$};
+\foreach \x/\i in {8.05/1,10.25/2}{
+ \draw[highlight] (\x,4) circle(11pt);
+ \node at (\x,4) {$r_\i$};}
+\foreach \i in {1,2,3,4}{
+ \draw[solidline] (1.45+2.2*\i,1.55) circle(11pt);
+ \node at (1.45+2.2*\i,1.55) {$z_\i$};}
+\draw[axis] (1,3.35)--(1,2.22);
+\draw[axis] (6,3.35)--(6,2.22) node[midway,right] {plate 5};
+\end{fig}
+\captionline{The surface rectangle keeps its two coordinates unspecified.
+The lower row consists of five algebraically independent parameters.}
+\[
+ k(\X_B)(r_1,r_2)=F(S)(r_1,r_2)\simeq k(a,z_1,z_2,z_3,z_4).
+\]
+This proves the upper bound over $k$ and every extension $K/k$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Rule out the earlier levels}{from the paper}
+The companion Theorem 1.1 cited in \S5 says every smooth complex
+cubic threefold remains irrational after product with $\PP^1$.
+Rationality at level zero would imply rationality at level one.
+\begin{fig}
+\draw[axis] (1.1,3.93)--(11.38,3.93);
+\foreach \x/\m in {2/0,6/1,10/2}{
+ \node at (\x,4.7) {$m=\m$};}
+\foreach \x in {2,6}{
+ \draw[highlight] (\x-.17,3.76)--(\x+.17,4.1) (\x-.17,4.1)--(\x+.17,3.76);
+ \node at (\x,3.26) {irrational};}
+\fill[blue] (10,3.93) circle (3pt);
+\node at (10,3.26) {rational};
+\node at (6,1.89) {At $B=y^3$ the tangent ranks in cubic forms are};
+\node at (6,.85) {$\underbrace{25}_{\mathrm{GL}_5\text{ orbit}}
+ +\underbrace{3}_{x^3,\,x^2y,\,y^3}
+ =\underbrace{28}_{\text{combined}}$};
+\end{fig}
+\captionline{The top row combines the companion theorem with the
+upper bound. The lower row uses the exact rank check of \S5. Hence the
+family has three-dimensional image in complex moduli.}
+\vspace{8pt}
+
+A birational map over $K$ and its inverse use only finitely many
+coefficients. They descend with the smooth cubic to a finitely
+generated field over $\Q$, which embeds in $\C$. The obstruction
+therefore holds over $K$ as well.
+\end{panel}
+\takeaway{Every smooth member of this three-parameter family first becomes rational at level two over every extension of $k$.}
+
+\plate{7}{THE ARITHMETIC PENCIL}{What can one variable still distinguish?}
+{Take $B=ty^3$ with $t=a/b\in\Q^\times$ in lowest terms. Here $a$ denotes the numerator. Put $D_t=16a^2-27b^2$. Every such member is smooth.}
+\begin{panel}
+\sub{Count the nonintegral invariants}{from the paper}
+Section 6 splits the intermediate Jacobian up to geometric isogeny
+into five elliptic curves. For $p\ge5$ each nonintegral $j$-invariant
+contributes one to the potential toric rank $\rho_p$, the torus dimension
+after semistable reduction.
+\begin{fig}
+\foreach \x/\lab in {3.45/0,4.92/1,6.39/2,8.48/{+,-}}{
+ \node at (\x,4.8) {$E_{\lab}$};}
+\node at (10.98,4.8) {$\rho_p$};
+\foreach \y/\lbl/\rank in {3.66/{p\mid a}/1,2.36/{p\mid D_t}/3,1.06/{\text{otherwise}}/0}{
+ \node[anchor=east] at (2.43,\y) {$\lbl$};
+ \node at (10.98,\y) {$\rank$};
+ \foreach \x in {3.45,4.92,6.39,8.07,8.89}
+  \draw[secondary] (\x,\y) circle(3.35pt);}
+\foreach \x/\y in {4.92/3.66,4.92/2.36,6.39/2.36,8.07/2.36}
+ \fill[red] (\x,\y) circle(3.35pt);
+\end{fig}
+\captionline{A filled dot means negative valuation. In the last pair
+only the number matters. The order of $E_+$ and $E_-$ can change.}
+\vspace{8pt}
+
+Indeed $j(E_1)=-19683b^4/(a^2D_t)$ and
+$c=j(E_2)=-2985984a^2b^2/D_t^2$. The last pair solves
+$Z^2-4cZ+6912c=0$. Exactly one root is nonintegral when
+$v_p(c)<0$, and otherwise both are integral. Also $j(E_0)=0$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Try three parameters at eleven}{exact example}
+Set $b=1$. Modulo $11$ the second test reads
+$D_t\equiv5(t^2-1)$. Only a numerator divisible by $11$ can give
+rank one.
+\begin{fig}
+\foreach \x/\txt in {1.3/t,4.1/{D_t\bmod11},8.15/{\rho_{11}(t)}}
+ \node at (\x,4.88) {$\txt$};
+\foreach \y/\val/\d/\r in {3.76/11/6/1,2.44/1/0/3,1.12/5/10/0}{
+ \node at (1.3,\y) {$\val$};
+ \node at (4.1,\y) {$\d$};
+ \draw[secondary] (6.05,\y)--(10.25,\y);
+ \foreach \j in {0,1,2,3}
+   \draw[secondary] (6.05+1.4*\j,\y-.12)--(6.05+1.4*\j,\y+.12);
+ \fill[blue] (6.05+1.4*\r,\y) circle(3pt) node[above=3pt] {$\r$};}
+\end{fig}
+\captionline{The three ranks differ. Geometric isogeny preserves them,
+so these Jacobians cannot be isogenous even over $\C$. Hodge conservation (companion Theorem 1.3, cited in \S6)
+rules out birational first stabilizations.}
+\vspace{8pt}
+
+Any two distinct positive squarefree integers prime to six differ
+at a prime $p\ge5$ dividing just one. Their ranks there are one
+against zero or three. Hence their products $\X_t\times\PP^1$ are
+pairwise nonbirational over $\C$. These parameters have density $3/\pi^2$
+among the positive integers.
+\end{panel}
+\takeaway{One extra variable leaves infinitely many distinct irrational fourfolds over $\C$. A second makes them all rational over $\Q$.}
+\end{document}

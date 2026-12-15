@@ -40,3 +40,9 @@ clean:
 
 distclean:
 	$(LATEXMK) -C $(SOURCE)
+
+.PHONY: visual visual-update
+visual visual-update:
+	nix develop "path:$(CURDIR)#visual" -c \
+		env SOURCE_DATE_EPOCH=1797292800 FORCE_SOURCE_DATE=1 TZ=UTC LC_ALL=C \
+		python3 visual_proof/build.py $(if $(filter visual-update,$@),--update)

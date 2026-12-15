@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21937490-blue.svg)](https://doi.org/10.5281/zenodo.21937490) · Originally published 2026-08-14 ([10.5281/zenodo.21937491](https://doi.org/10.5281/zenodo.21937491))
 
-[**Open the manuscript (PDF) →**](https://tavisrudd.github.io/cubic-stabilization-irrationality/cubic_stabilization_irrationality.pdf) · [Referee guide](REVIEWER_GUIDE.md)
+[**Open the manuscript (PDF) →**](https://tavisrudd.github.io/cubic-stabilization-irrationality/cubic_stabilization_irrationality.pdf) · [Visual guide (PDF)](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf) · [Referee guide](REVIEWER_GUIDE.md)
 
 [Literature comparison and qualified novelty ledger](LITERATURE.md), rows
 N1–N4, records the prior symmetry families, source read depths and coverage gaps.
@@ -12,6 +12,56 @@ level two over every extension of its characteristic-zero ground field.
 An explicit rational pencil contains a positive-density squarefree integer
 family whose first stabilizations are pairwise nonbirational even over C.
 Their second stabilizations are all rational over Q.
+
+## Visual companion
+
+Why do two variables suffice for every smooth member of this family? The [seven-plate guide](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf) starts with two quadrics, then shows how four weights pick one point on a general torus orbit. The same quotient admits two descriptions that give the rationalization. The final plates use the companion theorems on one stabilization and Hodge conservation to explain sharpness and distinguish the first stabilizations.
+
+[![Cover. Three edges from the weight 111 each change a single digit, giving an integral basis for the three ratios.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf)
+
+<p>
+<a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
+<a href="https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to proof plate 1"></a>
+<a href="https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to proof plate 2"></a>
+<a href="https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to proof plate 3"></a>
+<a href="https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to proof plate 4"></a>
+<a href="https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf#page=6"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to proof plate 5"></a>
+<a href="https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf#page=7"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to proof plate 6"></a>
+<a href="https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf#page=8"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to proof plate 7"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 7 plates</strong></summary>
+
+<a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 1. With x equal to aw and y equal to w, the terms in h cancel in the weighted sum of two quadrics. The second quadric recovers h when w is nonzero.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf#page=2)
+
+<a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 2. Five roots label five pairs of rulings. An odd permutation of the three cubic roots forces an exchange in exactly one of the last two pairs.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf#page=3)
+
+<a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 3. The even-sum cocharacters miss the corner 111. In the character lattice, differences from 111 give three negative unit vectors.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf#page=4)
+
+<a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 4. Deleting each column of the three evaluation rows gives a nonzero signed minor. Their ratios determine a unique torus element on a general orbit.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf#page=5)
+
+<a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 5. Tangent projection leaves five homogeneous coordinates. Splitting the torsor gives the same quotient as a surface times a two-dimensional torus.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf#page=6)
+
+<a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 6. Keeping the slope and adding two independent variables gives five free parameters. One variable still leaves every smooth member irrational.](visual_proof/pages/page-7.png)](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf#page=7)
+
+<a id="proof-plate-7" name="proof-plate-7"></a><a name="user-content-proof-plate-7"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 7. For parameters 11, 1 and 5 the potential toric ranks at 11 are 1, 3 and 0. Hodge conservation distinguishes the first stabilizations.](visual_proof/pages/page-8.png)](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf#page=8)
+
+</details>
 
 ## The theorem hierarchy
 
@@ -81,6 +131,8 @@ companion's geometric proof is claimed. Imported conventions are recorded in
 [the source registry](verification/imported-sources.json).
 
 ## Verification
+
+Run `make visual` to rebuild the visual guide in isolation and compare the PDF and all eight page images byte for byte. Run `make visual-update` to refresh them.
 
 From this directory, enter the pinned development shell and run the full gate:
 
