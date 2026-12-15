@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21937490-blue.svg)](https://doi.org/10.5281/zenodo.21937490) · Originally published 2026-08-14 ([10.5281/zenodo.21937491](https://doi.org/10.5281/zenodo.21937491))
 
-[**Open the manuscript (PDF) →**](cubic_stabilization_irrationality.pdf) · [Referee guide](REVIEWER_GUIDE.md)
+[**Open the manuscript (PDF) →**](https://tavisrudd.github.io/cubic-stabilization-irrationality/cubic_stabilization_irrationality.pdf) · [Referee guide](REVIEWER_GUIDE.md)
 
 [Literature comparison and qualified novelty ledger](LITERATURE.md), rows
 N1–N4, records the prior symmetry families, source read depths and coverage gaps.
@@ -29,7 +29,7 @@ Their second stabilizations are all rational over Q.
 
 The companion inputs are Theorems 1.1 and 1.3 of *One-Stabilization
 Irrationality and Hodge Conservation for Fano Threefolds*, September 2026.
-The [exact cited manuscript](references/one-stabilization-september-2026.pdf)
+The [exact cited manuscript](https://tavisrudd.github.io/cubic-stabilization-irrationality/references/one-stabilization-september-2026.pdf)
 is bundled and byte-pinned. An older deposit is not used as a citation for
 the newly added Hodge theorem.
 

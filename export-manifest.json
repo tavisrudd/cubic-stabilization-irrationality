@@ -1,5 +1,5 @@
 {
-  "content_sha256": "80e674671d6d5a8a635f56fd9c3f45c127cdbec19c15bff0fee884bf00fc39a5",
+  "content_sha256": "8f5832a3f84c4fc735361b20392cd8e4da8529171a1c0bbd8d2be22a56447880",
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -39,13 +39,13 @@
       "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
     },
     {
-      "bytes": 10214,
+      "bytes": 10276,
       "mode": "100644",
       "path": "LITERATURE.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "ea6260c2188d9eba9cc0a7843e4f7e18f29ccb7aa156fb20f1c815e6eec411cc",
-      "source_blob": "efca0922b62cf04715cb1029765f2b8b50ea59c8"
+      "sha256": "60f9959e0607af87822f21c33be49a6c882f0a4141c9c2e02bafa0b162d29078",
+      "source_blob": "e76fc974f0933da376d34417836b69dfa73fb741"
     },
     {
       "bytes": 1589,
@@ -92,17 +92,17 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "7d116439f7ee52eb513635f775982210d29903366c639f6676e0de8dbae84f11",
+      "sha256": "922b951cb1cdb337ea72900d7dd74bf4d5a58bc19e123ad566318c8b4d337352",
       "source_blob": null
     },
     {
-      "bytes": 7662,
+      "bytes": 7786,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "ecd8ea321086753229a106863b2631145e612de0c6bdfc4c8ffcc8da512c2cd8",
-      "source_blob": "51cfdc064b453fc75aa3677d80a04bbfda5af185"
+      "sha256": "d4bd548c0b6ed315aab88b670a8da4bcd508512de90fa36a40180eb29e781528",
+      "source_blob": "f46cdfc7b236f3f578499691710bfc56fd8f15c3"
     },
     {
       "bytes": 3975,
@@ -186,13 +186,13 @@
       "source_blob": "ad231040261b85d84cbc02a62b7aac87d2aeb61c"
     },
     {
-      "bytes": 6760,
+      "bytes": 6822,
       "mode": "100644",
       "path": "verification/check_metadata.py",
       "rewrites": [],
       "role": "verification",
-      "sha256": "7160a59a6c0ac8252cef3af977f0f2a1d436375126de28744e8d352153d0fbaa",
-      "source_blob": "571366c075ab9b74ecadc4f9d4fd63c639684c29"
+      "sha256": "59b6ad37d0ab375ebeb6c5fe139ccfdd49449da8b0574bd795f743f40f620f85",
+      "source_blob": "d418e8f04ab2e1147bf379f48d9c5b5ac75c7e4d"
     },
     {
       "bytes": 6554,

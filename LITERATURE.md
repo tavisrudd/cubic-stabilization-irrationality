@@ -106,7 +106,7 @@ These gaps prevent an exhaustive priority conclusion.
 | [Corvaja–Zucconi, arXiv:2211.03397v2](https://arxiv.org/abs/2211.03397v2) | **partial**: introduction §§0.1–0.3, on integral points and potential density. No full-text exclusion is claimed. |
 | [Lahoz–Naranjo–Rojas, arXiv:2106.08683v2](https://arxiv.org/abs/2106.08683v2) | **partial**: introduction through Theorems A–B and start of C. Semicanonical pencils here concern linear series on curves. |
 | Shepherd-Barron, *Stably rational irrational varieties* (2004) | **review only**: B. Z. Moroz, zbMATH record 2135213; also **secondary only** through the Tschinkel–Zhang passage specified above. |
-| [Rudd, September 2026 companion](references/one-stabilization-september-2026.pdf) | **partial**: cited theorem interfaces, reused from the integration audit. This literature audit does not independently validate its geometric proof. |
+| [Rudd, September 2026 companion](https://tavisrudd.github.io/cubic-stabilization-irrationality/references/one-stabilization-september-2026.pdf) | **partial**: cited theorem interfaces, reused from the integration audit. This literature audit does not independently validate its geometric proof. |
 | Beukers–Schlickewei, author version dated 8 January 2007 | **partial**, reused proof-input audit: Theorem 1.1. |
 
 The promoted metadata-only neighbors were the Eckardt cubic paper
