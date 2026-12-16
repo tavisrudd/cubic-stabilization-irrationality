@@ -1,5 +1,5 @@
 {
-  "content_sha256": "d0894ac35e74a6cf51d05cf25966a1878bd3d91d46ca35f0cc66af47a9a08ecd",
+  "content_sha256": "93c1638965f07d25d9e2aef3c4831a64e4c04928bd4a3a2fc413530a47b9a305",
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -92,7 +92,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "683b072d943a9994749db09bd20ff1d2858858ef07fcbca344e5a2f3a5d3cab3",
+      "sha256": "404d172e75ec29feb50cebc976493c62b6e780ddd8517c0ce245ccbf9277cd5d",
       "source_blob": null
     },
     {
@@ -114,22 +114,22 @@
       "source_blob": "7ca0023d380cc2099e75567719f94a6c460fbdb7"
     },
     {
-      "bytes": 211189,
+      "bytes": 211802,
       "mode": "100644",
       "path": "cubic_stabilization_irrationality.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "4486e2c688b440213165db52de68ccc2a6ac752db0b3f61c1f7482834f1efa7e",
-      "source_blob": "3310f60ec94457181ad8b0896c883bb5b8238754"
+      "sha256": "e43cfe536d88670f5ee76a5b2d0630686f875993cb750a7ed9bf7865a81f5439",
+      "source_blob": "637710d807e1447301c92364f2468f3d235add58"
     },
     {
-      "bytes": 86090,
+      "bytes": 86631,
       "mode": "100644",
       "path": "cubic_stabilization_irrationality.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "1c4a795e10c5c0166a6c90dd52d8686030edd0933b95f331a13cb30494b25419",
-      "source_blob": "28a82eb5bac75eed7a924452e9b80513b2c4cd72"
+      "sha256": "8a4547c7f6cb1c0c8d3dde0b3b39273cdfbaaebf48f6653de9c768fda42cea0d",
+      "source_blob": "615f761053b31728ac93eab03de35b89a7e88e46"
     },
     {
       "bytes": 567,
