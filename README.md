@@ -137,7 +137,7 @@ Run `make visual` to rebuild the visual guide in isolation and compare the PDF a
 From this directory, enter the pinned development shell and run the full gate:
 
 ```text
-nix develop --command make check
+nix develop path:./toolchain --command make check
 ```
 
 This command reconstructs and independently checks the exact certificate,
@@ -172,7 +172,7 @@ nix shell nixpkgs#singular -c uv run --with sympy==1.14.0 python3 \
   theorem coverage and imported-source ledgers;
 - `.zenodo.json` — deposition metadata;
 - `LICENSE` — CC BY 4.0 license;
-- `flake.nix` and `flake.lock` — pinned standalone build environment.
+- `toolchain/flake.nix` and `toolchain/flake.lock` — pinned standalone build environment.
 
 ## AI assistance
 

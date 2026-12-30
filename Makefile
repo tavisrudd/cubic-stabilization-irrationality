@@ -1,7 +1,8 @@
 export SOURCE_DATE_EPOCH = 1789084800
 export FORCE_SOURCE_DATE = 1
 
-TEXSHELL ?= nix develop .\#manuscript --command
+# toolchain/ holds only the flake files, so Nix does not copy the paper into its store.
+TEXSHELL ?= nix develop 'path:./toolchain\#manuscript' --command
 LATEXMK ?= $(TEXSHELL) latexmk
 LATEXMK_FLAGS ?= -xelatex -interaction=nonstopmode -halt-on-error
 PYTHON ?= uv run --with sympy==1.14.0 python3
@@ -43,6 +44,6 @@ distclean:
 
 .PHONY: visual visual-update
 visual visual-update:
-	nix develop "path:$(CURDIR)#visual" -c \
+	nix develop "path:$(CURDIR)/toolchain#visual" -c \
 		env SOURCE_DATE_EPOCH=1797292800 FORCE_SOURCE_DATE=1 TZ=UTC LC_ALL=C \
 		python3 visual_proof/build.py $(if $(filter visual-update,$@),--update)
