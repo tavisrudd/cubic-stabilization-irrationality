@@ -1,0 +1,76 @@
+{
+ "context": "Some varieties become [rational](term:rational) only after extra variables are added. [Beauville, Colliot-Thélène, Sansuc and Swinnerton-Dyer](source:bctssd) gave examples. How many variables are needed? For a smooth complex [cubic threefold](term:cubic-threefold) one is never enough, by a [companion paper](https://tavisrudd.github.io/math-papers-summary/paper/cubic-stabilization-m1/). This paper gives a family with three parameters, over any field of characteristic zero, whose smooth members all need exactly two. The step behind it concerns surfaces. A stably rational smooth quartic del Pezzo surface over such a field becomes rational after two extra variables, where the general bound of [Tschinkel and Zhang](source:tz) was eleven.",
+ "figure": {
+  "title": "Which prime tells two members apart?",
+  "text": "The three parameters are the coefficients of a form \\(B=\\lambda x^3+\\mu x^2y+\\nu y^3\\) in the equation. Take two members with \\(B=ty^3\\), for positive squarefree integers \\(t\\) prime to six. Pick a prime that divides one parameter and not the other, and predict whether their [potential toric ranks](term:toric-rank) can agree there. Then change \\(\\PP^1\\) to \\(\\PP^2\\)."
+ },
+ "results": [
+  [
+   "thm:uniform-cubic-family",
+   "Every smooth member of the family needs exactly two extra variables, over every extension of the ground field."
+  ],
+  [
+   "thm:separated-pencil",
+   "Infinitely many products with \\(\\PP^1\\), no two of them birational. All the products with \\(\\PP^2\\) are rational."
+  ]
+ ],
+ "guides": [
+  {
+   "pdf": "visual_proof/guide.pdf",
+   "text": "Visual guide"
+  }
+ ],
+ "matters": [
+  "For two explicit cubics with rational coefficients, the product with \\(\\PP^1\\) is a [smooth fourfold that is not rational over C, while its own product with the affine line is rational over Q](result:cor:affine-line).",
+  "Needing exactly two is special. By a theorem of Engel, de Gaay Fortman and Schreieder, a [very general](result:cor:moduli) complex cubic threefold does not become rational after any number of extra variables."
+ ],
+ "terms": {
+  "rational": {
+   "title": "Rational and stably rational",
+   "text": "A variety \\(V\\) of dimension \\(n\\) over a field \\(k\\) is \\(k\\)-rational when an open dense part of it is isomorphic over \\(k\\) to an open dense part of \\(\\PP^n\\). It is stably rational when \\(V\\times\\PP^m\\) is rational for some \\(m\\ge0\\). The smallest such \\(m\\) is the level \\(\\ell_k(V)\\) of this paper. The level is infinite when there is no such \\(m\\).",
+   "pictures": [],
+   "more": {
+    "text": "Rational variety on Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rational_variety"
+   }
+  },
+  "cubic-threefold": {
+   "title": "Cubic threefold",
+   "text": "The set of zeros in \\(\\PP^4\\) of one homogeneous polynomial of degree three in five variables. In this family projection to two of the coordinates gives a fibration in cubic surfaces. Contracting one line in the general fibre turns it into a quartic del Pezzo surface, an intersection of two quadrics in \\(\\PP^4\\).",
+   "pictures": [],
+   "more": {
+    "text": "Cubic threefold on Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cubic_threefold"
+   }
+  },
+  "toric-rank": {
+   "title": "Potential toric rank",
+   "text": "A smooth cubic threefold over \\(\\mathbf Q\\) has an intermediate Jacobian, an abelian variety of dimension five. After a large enough finite extension of \\(\\mathbf Q_p\\) the connected part of its reduction at \\(p\\) is an extension of an abelian variety by a torus. The dimension of that torus is the potential toric rank at \\(p\\). Isogenous abelian varieties have the same rank. For the cubics with \\(B=ty^3\\) and \\(t\\) a nonzero rational number, the rank at a prime \\(p\\ge5\\) is 0, 1 or 3. Equal ranks at every prime would not by themselves show that two Jacobians are isogenous.",
+   "pictures": [],
+   "more": {
+    "text": "Semistable abelian variety on Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Semistable_abelian_variety"
+   }
+  }
+ },
+ "related": [
+  {
+   "paper": "cubic-stabilization-m1",
+   "relation": "Proves that one extra variable is never enough for a smooth complex cubic threefold, which gives the lower bound here. Its theorem on Hodge structures shows that products with \\(\\PP^1\\) are not birational when the intermediate Jacobians are not isogenous."
+  }
+ ],
+ "sources": {
+  "bctssd": {
+   "url": "https://doi.org/10.2307/1971174",
+   "title": "Variétés stablement rationnelles non rationnelles",
+   "citation": "A. Beauville, J.-L. Colliot-Thélène, J.-J. Sansuc and P. Swinnerton-Dyer, Annals of Mathematics 121 (1985), 283–318",
+   "text": "Varieties that are stably rational but not rational. The use of universal torsors in stable rationality begins here."
+  },
+  "tz": {
+   "url": "https://doi.org/10.48550/arXiv.2608.20029",
+   "title": "Universal torsors over quartic del Pezzo surfaces and stable rationality",
+   "citation": "Yu. Tschinkel and Zh. Zhang, arXiv:2608.20029 (2026)",
+   "text": "Supplies the geometry of quartic del Pezzo surfaces that is used here, and a general bound of eleven extra variables."
+  }
+ }
+}

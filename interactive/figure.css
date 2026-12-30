@@ -1,0 +1,16 @@
+.csi svg { max-width:520px; margin:.4em auto }
+.csi svg text { text-anchor:middle; dominant-baseline:central }
+.csi svg .quiet { fill:var(--muted) }
+.csi .figure-controls label { min-width:8em }
+.csi .figure-controls span { min-width:3.6em }
+.csi .ranks .one { fill:var(--rust); stroke:var(--rust); stroke-width:1.4 }
+.csi .ranks .three { fill:none; stroke:var(--blue); stroke-width:1.8 }
+.csi .lattice text { paint-order:stroke; stroke:var(--wash); stroke-width:4px }
+.csi .lattice line { stroke-width:1.8 }
+.csi .lattice .fits { stroke:var(--blue) }
+.csi .lattice .fails { stroke:var(--rust); stroke-dasharray:6 4 }
+.csi .lattice .ring { fill:none; stroke:var(--muted); stroke-width:1.2 }
+.csi .lattice .on { fill:var(--ink); stroke:var(--ink); stroke-width:1.4 }
+.csi .lattice .off { fill:var(--wash); stroke:var(--ink); stroke-width:1.4 }
+.csi .reason { text-align:center }
+.csi tbody tr:last-child td { border-bottom:0 }

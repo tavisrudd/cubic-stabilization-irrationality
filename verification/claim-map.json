@@ -200,7 +200,7 @@
     "objects": "A projective torus action on a projective variety and its Rosenlicht quotient."
   },
   "thm:two-variable": {
-    "cautions": "Universal-torsor geometry and the four-type classification are imported from Tschinkel--Zhang.",
+    "cautions": "Universal-torsor geometry and the four-type classification are imported from Tschinkel--Zhang. The case of a stably k-rational S also uses weak factorization over k.",
     "conclusion": "S times A2 and S times P2 are k-rational; this applies to every stably k-rational S.",
     "coverage": "absent",
     "declarations": [],

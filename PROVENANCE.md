@@ -1,7 +1,6 @@
 # Export provenance
 
 - Public repository: `https://github.com/tavisrudd/cubic-stabilization-irrationality`
-- Exported-content SHA-256: `701abfc90af4b40e0b2dadacdeeb034715e05620a085ebd6a3831d2d38d65bd7`
+- Exported-content SHA-256: `7b3c25eb36dee6e22fe8b72393db508ac8055fbd850497b3ec8d0a72f00d5af7`
 - Export method: deterministic, content-addressed source materialization.
 - File hashes are recorded in `export-manifest.json`; the public Git commit is the repository's own `git rev-parse HEAD`.
-- Private source-authority and exporter-registry identifiers are deliberately not part of this public provenance record.

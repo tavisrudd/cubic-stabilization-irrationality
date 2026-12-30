@@ -4,6 +4,7 @@
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
 \usepackage[hidelinks]{hyperref}
 \input{formal-annotations}
+\input{reader-annotations}
 \input{verification/slice-cover-values}
 \input{verification/rank-four-values}
 
@@ -56,7 +57,8 @@ calculations are independent of the two companion obstruction theorems.
 stable rationality; universal torsor; variety with one apparent double
 point; algebraic torus; rationality after affine-line stabilization.
 
-\section{Introduction and main results}
+\section{Introduction and main results}\label{sec:introduction}
+\ReaderCites{RuddM1,GongXu,CyclicFactors,BCTSSD,TZ,ShepherdBarron,CMZ,RoulleauGenusTwo,Roulleau,vanGeemenYamauchi,CMR}%
 
 We ask for the least dimension of a projective-space factor that makes a
 stably rational variety rational. For a geometrically integral variety \(V/k\), write
@@ -79,7 +81,7 @@ Consider the cubic \(\mathcal X_B\subset\PP^4_k\) given by
 \begin{theorem}[A family of exact level two]
 \label{thm:uniform-cubic-family}
 \coverage{absent}%
-\uses{thm:two-variable}%
+\uses{eq:uniform-cubic-family}%
 \imports{rudd-one-stabilization,tz-type-classification,tz-family-action}%
 \evidence{sharpness-family-arithmetic}%
 If \(\mathcal X_B\) is smooth, then for every field extension \(K/k\),
@@ -88,6 +90,9 @@ If \(\mathcal X_B\) is smooth, then for every field extension \(K/k\),
 \]
 The family over \(\C\) has a three-dimensional image in cubic moduli.
 \end{theorem}
+\ReaderPlate{6}%
+\ReaderInteractive{pencil}%
+\ReaderCites{TZ,RuddM1}%
 
 The upper bound comes from a quartic del Pezzo fibration. We construct a
 rational quotient of its projective Cox model by a rank-three torus; the
@@ -99,7 +104,7 @@ after adding a permutation lattice.
 \begin{theorem}[Two-dimensional stabilization]
 \label{thm:two-variable}
 \coverage{absent}%
-\imports{high-degree-del-pezzo,manin-stable-permutation,tz-torsor-splitting,tz-type-classification,voskresenskii-rank-two}%
+\imports{high-degree-del-pezzo,manin-stable-permutation,tz-torsor-splitting,tz-type-classification,voskresenskii-rank-two,weak-factorization}%
 \evidence{quartic-del-pezzo-slice-cover}%
 Let \(k\) be a field of characteristic zero and let \(S/k\) be a smooth
 quartic del Pezzo surface.  Suppose that \(S(k)\ne\varnothing\) and that
@@ -111,6 +116,8 @@ quartic del Pezzo surface.  Suppose that \(S(k)\ne\varnothing\) and that
 are \(k\)-rational.  In particular, this holds for every stably
 \(k\)-rational smooth quartic del Pezzo surface.
 \end{theorem}
+\ReaderPlate{5}%
+\ReaderCites{TZ,Voskresenskii1967,VarillyAlvarado,AKMW,Manin1966}%
 
 
 The lower bound is the theorem that every smooth complex cubic threefold
@@ -130,7 +137,7 @@ distinctions which the second erases. Write \(\mathcal X_t\) for
 \begin{theorem}[Separated first stabilizations]
 \label{thm:separated-pencil}
 \coverage{absent}%
-\uses{thm:uniform-cubic-family,prop:pencil-local-rank}%
+\uses{eq:uniform-cubic-family}%
 \imports{rudd-hodge-conservation}%
 For distinct \(m,n\in\mathcal T\), the intermediate Jacobians
 \(J(\mathcal X_m)\) and \(J(\mathcal X_n)\) are not isogenous over
@@ -143,6 +150,9 @@ Moreover,
  =\frac{3}{\pi^2}H+O(\sqrt H).
 \]
 \end{theorem}
+\ReaderPlate{7}%
+\ReaderInteractive{pencil}%
+\ReaderCites{RuddM1}%
 
 The Jacobian calculation gives a local invariant with values zero, one and
 three: the dimension of the torus in eventual semistable reduction. A prime
@@ -216,6 +226,7 @@ on a first reading. Appendix~\ref{sec:verification}
 records the verification scope.
 
 \section{A criterion for rational torus quotients}\label{sec:quotient}
+\ReaderCites{CMR,TZ}%
 
 The criterion below turns a linear section into a rational quotient.  Choose
 \(r+1\) weight spaces whose weight differences form a basis of the character
@@ -228,6 +239,7 @@ quotient.
 The descent hypothesis below is what turns this geometric slice over \(\ks\)
 into a \(k\)-rational quotient.
 
+\ReaderScope{passage:weight-d}{Weight d on a line}%
 The integral-basis condition gives uniqueness of the orbit correction.
 For an effective action illustrating the distinction, let
 \[
@@ -239,6 +251,7 @@ there are \(d\) geometric solutions; only for \(d=1\) is the correction
 unique.  The action is effective because of the weight-one coordinate.
 This finite ambiguity is therefore different from a kernel in a redundant
 parametrization of the torus.
+\ReaderScopeEnd%
 
 Let \(Z\subset\PP(V)\) be a geometrically integral \(n\)-fold over an
 infinite field \(k\).  At a smooth point \(p\in Z(k)\), write
@@ -260,6 +273,7 @@ no linear equations, so its twists satisfy the additional hypotheses.
 \begin{theorem}[A quotient criterion]
 \label{thm:torus-quotient}
 \coverage{absent}%
+\uses{eq:tangent-projection}%
 Let a rank-\(r\) \(k\)-torus \(T\) act projectively linearly and generically
 freely on \(Z\subset\PP(V)\), and suppose that the generic tangent projection
 \(\pi_p\) is birational onto \(\PP^n\).  Choose a diagonal linear lift of the
@@ -288,6 +302,9 @@ matrix
 has rank \(r\) and all \(r+1\) maximal minors nonzero.  Then the Rosenlicht
 quotient \(Z/T\), whose function field is \(k(Z)^T\), is \(k\)-rational.
 \end{theorem}
+\ReaderPlate{4}%
+\ReaderInteractive{weights}%
+\ReaderCites{TZ}%
 
 \begin{proof}
 The maximal minors first produce a unique point of \(\Lambda\) on a general
@@ -351,6 +368,7 @@ Thus
 identifies dense open subsets and is birational.  Therefore \(Z/T\) is
 \(k\)-rational.
 
+\ReaderScope{passage:inverse-map}{Quotient map and its inverse}%
 We record the inverse and its domain.  Choose linear forms
 \(\rho_0,\ldots,\rho_{n-r}\) whose restrictions give homogeneous coordinates
 on the image of \(\Lambda\) in \(\PP(V/\widehat T_pZ)\).  Let
@@ -388,6 +406,7 @@ Cox application, the \(R_\alpha\) in \eqref{eq:inverse-graph} are the twenty
 quadrics in \cite[Section~3]{TZ}.  Equations \eqref{eq:orbit-correction}
 and \eqref{eq:inverse-graph} give the rational map and its inverse without
 an unrecorded finite cover.
+\ReaderScopeEnd%
 \end{proof}
 
 The proof is constructive once equations for \(Z\), a tangent point, and the
@@ -401,7 +420,8 @@ torus, and the composed forward and inverse maps with their nonvanishing
 conditions.  The graph construction proves existence from these inputs;
 it does not supply expanded coordinate formulas or an elimination bound.
 
-\section{The rank-three subtorus of the projective Cox model}
+\section{The rank-three subtorus of the projective Cox model}\label{sec:cox-subtorus}
+\ReaderCites{TZ}%
 
 This section verifies the hypotheses of Theorem~\ref{thm:torus-quotient} for
 the projective Cox model.  Four facts from Tschinkel and Zhang enter.  The
@@ -456,6 +476,7 @@ Let \(T_3\subset T_0\) be the corresponding rank-three subtorus.
 \begin{remark}[Saturation and the projective kernel]
 \label{rem:saturation}
 \coverage{absent}%
+\uses{thm:torus-quotient,eq:rank-three-lattice}%
 In the type-\(I_1\) description, the three visible sign cocharacters in the
 last three coordinates are
 \[
@@ -472,6 +493,7 @@ from the unsaturated parameters counts this kernel; it is not the degree of
 the Rosenlicht quotient.  Saturation gives the integral-basis condition in
 Theorem~\ref{thm:torus-quotient}.
 \end{remark}
+\ReaderPlate{3}%
 
 We seek four projective weight spaces whose pairwise weight differences
 generate the full rank-three character lattice and whose complement is Galois
@@ -495,6 +517,7 @@ the Galois-stable subspace
  B=\PP\langle\IThreeBoundaryGenerators\rangle.
  \label{eq:boundary-subspace}
 \end{equation}
+\ReaderScope{passage:simplex}{Algebra of the selected weights}%
 The selected simplex also identifies the acting torus intrinsically.
 Let \(\Omega\) be its four weights and \(E_4/k\) the corresponding
 degree-four \'etale algebra.  Common translations disappear in the map
@@ -510,6 +533,7 @@ isomorphism.  Hence
 Its underlying variety is the norm-nonzero open in \(\PP(E_4)\).
 This explains the simplex requirement; rationality of the quotient still
 requires the tangent-section argument.
+\ReaderScopeEnd%
 
 By Galois stability, the direct sum of the four selected weight spaces
 and the affine cone over \(B\) are complementary subspaces defined over
@@ -539,6 +563,7 @@ Thus the orbit correction is explicitly
 These are splitting-field coordinates.  The corrected point descends by
 uniqueness of its intersection with the slice.
 
+\ReaderScope{passage:residual-torus}{Residual torus}%
 The residual character lattice has basis \(b_1,b_2\), and its two
 generators act on column coordinates by
 \[
@@ -550,6 +575,7 @@ sum as its only relation.  Thus
 \(T_0/T_3\simeq\operatorname{Res}^{1}_{E_3/k}\Gm\)
 for the cubic \'etale algebra of this Galois set.  Both identifications
 restrict to the smaller Galois types.
+\ReaderScopeEnd%
 
 The coordinate calculations below establish nonemptiness over the splitting
 field.  The conditions themselves are defined over \(k\); density of
@@ -559,7 +585,7 @@ does not require a particular displayed coordinate witness to descend.
 \begin{proposition}[A tangent section for the four Galois types]
 \label{prop:tangent-section}
 \coverage{absent}%
-\uses{thm:torus-quotient,lem:universal-tangent-cover}%
+\uses{thm:torus-quotient,eq:rank-three-lattice,eq:boundary-subspace}%
 \imports{tz-cox-model,tz-tangent-projection,tz-torsor-splitting,tz-type-classification}%
 \evidence{quartic-del-pezzo-slice-cover}%
 Let \(k\) be a field of characteristic zero, let \(S/k\) be a smooth quartic
@@ -572,6 +598,7 @@ Theorem~\ref{thm:torus-quotient} holds at \(x\) for \(T_3\).  If
 \(S(k)\ne\varnothing\) and the Galois image has type \(I_0,I_1,I_2\), or
 \(I_3\), such a triple \((p,x,\Lambda)\) exists over \(k\).
 \end{proposition}
+\ReaderCites{TZ}%
 
 \begin{proof}
 Work first over \(\bar k\).  For \(p\in Z_{\mathrm{sm}}\), let \(H_p\)
@@ -669,6 +696,7 @@ In the minimal quartic del Pezzo case, Tschinkel and Zhang show that this
 leaves exactly the four types \(I_0,\ldots,I_3\)
 \cite[Proposition~4.1 and Lemma~4.2]{TZ}.  This is not a classification of
 arbitrary subgroups of \(W(D_5)\).
+\uses{lem:universal-tangent-cover,eq:rank-three-lattice,eq:boundary-subspace}%
 \end{proof}
 
 \section{Surface rationalization}\label{sec:surface-proof}
@@ -731,19 +759,31 @@ degree at least five.  The image of a \(k\)-point of \(S\) is a \(k\)-point
 of \(S'\), so \(S'\), and therefore \(S\), is \(k\)-rational by
 \cite[Theorem~2.1]{VarillyAlvarado}.
 
-Finally, if \(S\) is stably \(k\)-rational, a nonempty open of a projective
-space is birational to a nonempty open of \(S\times\PP^m\).  Since \(k\) is
-infinite, this supplies a \(k\)-point on \(S\).  Manin's stable birational
-Picard-module obstruction implies that \(\Pic(S_{\bar k})\) is stably
-permutation.  In
-the form used here, this consequence of \cite[Theorem~2.2]{Manin1966} is
-recalled immediately before \cite[Proposition~4.1]{TZ} and included in
-\cite[Corollary~4.3]{TZ}.  This proves the last assertion.
-\uses{prop:tangent-section,thm:torus-quotient}%
-\imports{high-degree-del-pezzo,manin-stable-permutation,tz-torsor-splitting,tz-type-classification,voskresenskii-rank-two}%
+Finally, if \(S\) is stably \(k\)-rational, choose \(m\geq1\) such that
+\(S\times\PP^m\) is \(k\)-rational.  A nonempty open of \(\PP^{m+2}\) is then
+isomorphic to a nonempty open of \(S\times\PP^m\).  Since \(k\) is
+infinite, this supplies a \(k\)-point on \(S\).  By weak factorization over
+\(k\) \cite[Theorem~0.3.1]{AKMW}, the smooth projective varieties
+\(S\times\PP^m\) and \(\PP^{m+2}\) are joined by a finite chain of blowups and
+blowdowns with smooth centres, which may be taken of codimension at least two.
+Each blowup adds to the geometric Picard lattice the permutation lattice on
+the geometric components of its exceptional divisor.  Since
+\[
+ \Pic\bigl((S\times\PP^m)_{\bar k}\bigr)\simeq\Pic(S_{\bar k})\oplus\Z,
+ \qquad \Pic(\PP^{m+2}_{\bar k})\simeq\Z
+\]
+with trivial Galois action on both summands \(\Z\), the lattice
+\(\Pic(S_{\bar k})\) is stably permutation.  For birational surfaces this
+comparison is \cite[Theorem~2.2]{Manin1966}; the stable form is also stated
+in \cite[Corollary~4.3]{TZ}.  This proves the last assertion.
+\proves{thm:two-variable}%
+\uses{prop:tangent-section,thm:torus-quotient,eq:anticanonical-cocharacter,eq:rank-three-lattice}%
+\imports{high-degree-del-pezzo,manin-stable-permutation,tz-torsor-splitting,tz-type-classification,voskresenskii-rank-two,weak-factorization}%
 \end{proof}
 
 \section{The uniform cubic family}\label{sec:uniform-family}
+\ReaderPlate{1}%
+\ReaderPartOf{thm:uniform-cubic-family}%
 
 The surface theorem applies to every smooth member of
 \eqref{eq:uniform-cubic-family}. The point to check is the Galois action on
@@ -763,6 +803,7 @@ Projection to \([x:y]\) has generic fibre birational to
  Q_2&=u^2+3v^2+\tfrac34Aw^2-z^2+wh.
  \label{eq:family-quadrics}
 \end{align}
+\ReaderPlate{1}%
 Indeed, \(wQ_1+zQ_2\) gives the cubic-surface equation, and on
 \(w\ne0\) the second quadric recovers \(h\). The point
 \(P=[0:0:0:0:1]\) is rational and smooth. With symmetric matrices for
@@ -825,6 +866,7 @@ exchange the two components in pair \(i\). The action is contained in
  c_1c_2c_3c_5(2\,3)\rangle\subset W(D_5).
  \label{eq:family-signed-group}
 \end{equation}
+\ReaderPlate{2}%
 This is the signed Picard action identified as type \(I_3\) at the end of
 \cite[Proposition~5.3]{TZ}. Its Picard lattice is stably permutation by
 \cite[Lemma~4.2]{TZ}, and remains so on restriction to any subgroup.
@@ -850,7 +892,8 @@ In the 35-dimensional space of cubic forms, the infinitesimal
 directions \(x^3,x^2y,y^3\) raises the rank to 28. Hence the moduli map
 has rank three there, and its image has dimension three. The finite rank
 and ideal-membership checks are described in the verification appendix.
-\uses{thm:two-variable}%
+\proves{thm:uniform-cubic-family}%
+\uses{thm:two-variable,eq:family-quadrics,eq:family-signed-group,sec:verification}%
 \imports{rudd-one-stabilization,tz-type-classification,tz-family-action}%
 \evidence{sharpness-family-arithmetic}%
 \end{proof}
@@ -882,6 +925,7 @@ Every \(\mathcal X_t\), \(t\in\mathbf Q^*\), is smooth. For \(p\geq5\),
 \end{equation}
 The two nonzero cases are disjoint; denominator primes have rank zero.
 \end{proposition}
+\ReaderCites{CMZ,Reduction,Snowden}%
 
 We prove the formula by reducing the intermediate Jacobian to five elliptic
 curves. No independence or pairwise nonisogeny of those factors is required.
@@ -959,6 +1003,8 @@ twice in the standard part. Thus
  J(\mathcal X_t)\sim E_t\times J(C_t)\times J(H_t).
  \label{eq:pencil-prym-isogeny}
 \end{equation}
+\ReaderCites{CMZ}%
+\uses{eq:pencil-elliptic,eq:pencil-genus-two-C,eq:pencil-genus-two-H}%
 These are geometric isogenies. Over \(\mathbf Q\), the displayed
 genus-two equations require twists by \(-3\) and \(-6\), respectively:
 the cubic discriminant is square-equivalent to \(-3C_t\); on \(Q\) the
@@ -987,6 +1033,7 @@ Their differential pullbacks are again independent. Thus
  J(\mathcal X_t)\sim E_0\times E_1\times E_2\times E_+\times E_-.
  \label{eq:pencil-five-factors}
 \end{equation}
+\uses{eq:pencil-prym-isogeny}%
 The \(j\)-invariants, obtained from these equations, are
 \begin{center}
 \begin{tabular}{@{}ccccc@{}}
@@ -1006,8 +1053,11 @@ Writing \(c=j(E_2)\), the last two invariants have sum \(4c\) and product
 Smoothness was proved above. Potential toric rank is preserved by isogeny:
 an isogeny and a quasi-inverse extend to N\'eron models and induce maps on
 their torus parts whose composites are multiplication by a nonzero integer.
-The torus dimensions are therefore equal. After semistable reduction, they
-are unchanged by further finite extension; see \cite[Corollary~3.3]{Reduction}.
+The torus dimensions are therefore equal; see
+\cite[Proposition~2.2.6 and Corollary~2.2.7]{Reduction}. Semistable reduction
+exists after a finite extension \cite[Theorem~3.6]{Reduction}, and the torus
+dimension is then unchanged by further finite extension
+\cite[Corollary~3.3]{Reduction}.
 An elliptic curve is potentially good precisely when its \(j\)-invariant
 is integral \cite{Snowden}, and otherwise has potential toric rank one.
 
@@ -1031,6 +1081,8 @@ Any complex isogeny between the Jacobians, which are defined over
 \(\mathbf Q\), descends to a finite number-field extension. Choosing a
 place over \(p\) therefore shows that different potential ranks rule out
 isogeny even over \(\C\).
+\proves{prop:pencil-local-rank}%
+\uses{eq:pencil-elliptic,eq:pencil-five-factors}%
 \imports{cmz-prym,reduction-rank,elliptic-potential-reduction}%
 \evidence{sharpness-family-arithmetic}%
 \end{proof}
@@ -1054,6 +1106,7 @@ Restricting to integers prime to six gives
 \]
 Truncation at \(d\leq\sqrt H\) contributes the stated error, as does
 counting residue classes prime to six. This count uses no binary-form sieve.
+\proves{thm:separated-pencil}%
 \uses{thm:uniform-cubic-family,prop:pencil-local-rank}%
 \imports{rudd-hodge-conservation}%
 \end{proof}
@@ -1073,6 +1126,7 @@ X_3:\quad &x_4(x_1^2+2x_1x_2)+x_3(x_1^2+x_1x_2+x_2^2)
 \begin{theorem}[Exact level for the cubic threefolds]
 \label{thm:cubic-level}
 \coverage{absent}%
+\uses{eq:cubic-one,eq:cubic-three}%
 \imports{rudd-one-stabilization,tz-cubic-series}%
 \evidence{quartic-del-pezzo-slice-cover}%
 For every field \(F\) of characteristic zero and \(j\in\{1,3\}\),
@@ -1082,6 +1136,7 @@ For every field \(F\) of characteristic zero and \(j\in\{1,3\}\),
 Thus \((X_j)_F\times\PP^1\) is not \(F\)-rational, whereas
 \((X_j)_F\times\PP^2\) is \(F\)-rational.
 \end{theorem}
+\ReaderCites{RuddM1}%
 
 For \(r\geq0\), let \(X_{j,r}\subset\PP^{r+4}_{\mathbf Q}\) be obtained
 from equation \eqref{eq:cubic-one} or \eqref{eq:cubic-three} by adding
@@ -1090,11 +1145,12 @@ from equation \eqref{eq:cubic-one} or \eqref{eq:cubic-three} by adding
 \begin{corollary}[Two series of cubic hypersurfaces]
 \label{cor:cubics}
 \coverage{absent}%
-\uses{thm:two-variable}%
+\uses{eq:cubic-one,eq:cubic-three,thm:two-variable}%
 \imports{tz-cubic-series,tz-type-classification}%
 For every \(r\geq0\) and \(j\in\{1,3\}\), the variety
 \(X_{j,r}\times\PP^2\) is rational over \(\mathbf Q\).
 \end{corollary}
+\ReaderCites{TZ}%
 
 \begin{corollary}[Rationality after affine-line stabilization]
 \label{cor:affine-line}
@@ -1119,6 +1175,7 @@ On the moduli space of smooth complex cubic threefolds,
 \(\ell_{\C}((X_j)_{\C})=2\) for \(j\in\{1,3\}\), whereas
 \(\ell_{\C}\) is infinite at a very general point.
 \end{corollary}
+\ReaderCites{EGFS}%
 
 \begin{proof}[Proof of Corollary~\ref{cor:cubics}]
 For \(X=X_{j,r}\), Tschinkel and Zhang project from a plane containing a
@@ -1140,6 +1197,7 @@ Since \(\mathbf Q(X)=K(S)\) as extensions of \(K\),
 \]
 is purely transcendental.  This is rationality of \(X\times\A^2\),
 equivalently of \(X\times\PP^2\).
+\proves{cor:cubics}%
 \uses{thm:two-variable}%
 \imports{tz-cubic-series}%
 \end{proof}
@@ -1151,7 +1209,8 @@ argument in the proof of Theorem~\ref{thm:uniform-cubic-family} gives the
 same exclusion over every characteristic-zero field \(F\).
 Corollary~\ref{cor:cubics} gives rationality at \(m=2\) over
 \(\mathbf Q\), which base-changes to \(F\).  Hence the level is exactly two.
-\uses{cor:cubics}%
+\proves{thm:cubic-level}%
+\uses{cor:cubics,thm:uniform-cubic-family}%
 \imports{rudd-one-stabilization,tz-cubic-series}%
 \end{proof}
 
@@ -1159,6 +1218,7 @@ Corollary~\ref{cor:cubics} gives rationality at \(m=2\) over
 Theorem~\ref{thm:cubic-level} gives nonrationality of \(Y_j\) over \(\C\)
 and rationality of \(X_j\times\PP^2\) over \(\mathbf Q\).
 Use \(\PP^1\times\A^1\sim\PP^2\) for the second assertion.
+\proves{cor:affine-line}%
 \uses{thm:cubic-level}%
 \end{proof}
 
@@ -1169,6 +1229,7 @@ Schreieder prove that a very general smooth complex cubic threefold does not
 admit a decomposition of the diagonal and hence is not stably rational
 \cite[Corollary~1.4]{EGFS}.  For such a threefold no finite \(m\) makes
 \(X\times\PP^m\) rational, so \(\ell_{\C}(X)=\infty\).
+\proves{cor:moduli}%
 \uses{thm:cubic-level}%
 \imports{egfs-very-general-cubic}%
 \end{proof}
@@ -1247,6 +1308,7 @@ Corollary~\ref{cor:partner-level} applies when the associated cubic is
 whenever that correspondence is defined over \(F\).  It is not an exact-level
 statement for arbitrary genus-eight Fano threefolds.
 \end{remark}
+\ReaderCites{KuznetsovV14}%
 
 For a general fibration, the base contributes its own stabilization level.
 
@@ -1298,6 +1360,7 @@ which becomes birationally linear after exactly two added variables
 fixed by the torus.  Every rank-one subtorus restriction requires exactly
 one such variable.  Over \(\C\), every finite-subgroup quotient is rational.
 \end{corollary}
+\ReaderCites{Popov}%
 
 \begin{proof}
 Put \(K=k(X_j)\) and identify \(K(u,v)\) with a rational function field
@@ -1323,12 +1386,14 @@ in Popov's Theorem~5 and Corollary~5; the assertion here specifies their
 exact trivial-stabilization levels for these cubic constructions.
 These are rational actions, not assertions about regular polynomial actions.
 
+\ReaderScope{passage:conjugacy-classes}{Actions from the pencil}%
 The same construction applied to \(\mathcal X_n\), \(n\in\mathcal T\),
 gives infinitely many rank-one rational actions on \(\A^5_{\mathbf Q}\)
 which are pairwise nonconjugate even over \(\C\): their invariant fields
 are the function fields of the pairwise nonbirational fourfolds
 \(\mathcal X_n\times\PP^1\). After one invariant variable is adjoined,
 each action is conjugate to the same diagonal action on \(\A^6\).
+\ReaderScopeEnd%
 
 \section{Finite rational partner sets in the pencil}
 \label{sec:rational-partners}
@@ -1348,6 +1413,7 @@ such that \(J(\mathcal X_u)\) is geometrically isogenous to
 \(u\) have \(\mathcal X_u\times\PP^1\) birational over \(\C\) to
 \(\mathcal X_t\times\PP^1\).
 \end{corollary}
+\ReaderCites{BeukersSchlickewei,RuddM1}%
 
 \begin{proof}
 Let \(S\) be the finite set consisting of 2, 3 and the primes of positive
@@ -1456,12 +1522,13 @@ and \(C\) is geometrically integral.  Its degree is still \(e\): a
 generically finite morphism of degree \(e\) becomes finite locally free
 of rank \(e\) after shrinking the target, and that rank is preserved
 by extension of constants.  Thus \(e\mid d\).
+\uses{thm:torus-quotient,eq:orbit-correction}%
 \end{proof}
 
 \begin{remark}[The degree can be smaller than the index]
 \label{rem:finite-index-scroll}
 \coverage{absent}%
-\uses{thm:finite-index-slice}%
+\uses{thm:finite-index-slice,thm:torus-quotient}%
 Let \(Z=\PP^1\times\PP^1\subset\PP^5\) be embedded by
 \(\mathcal O(1,2)\).  On an affine chart its coordinates are
 \[
@@ -1509,6 +1576,7 @@ is surjective and its kernel is annihilated by
 \(\gcd(d_1,\ldots,d_s)\).
 In particular, two coprime indices imply universal \(CH_0\)-triviality.
 \end{corollary}
+\ReaderCites{CTCoray,ACTP}%
 
 \begin{proof}
 The theorem gives parametrizations of degrees \(e_i\mid d_i\).
@@ -1530,8 +1598,10 @@ by a cycle supported in that open.  Its flat inverse image is a degree-zero
 cycle on \(W_F\), hence is rationally equivalent to zero.  Pushing it
 forward gives \(e_i\alpha=0\).  Thus also \(d_i\alpha=0\) for each
 \(i\); a B\'ezout combination proves the assertion.
+\uses{thm:finite-index-slice}%
 \end{proof}
 
+\ReaderScope{passage:diagonal-torsion}{Torsion of the diagonal}%
 The same integer \(D=\gcd(d_1,\ldots,d_s)\) bounds diagonal torsion.
 For a smooth proper model \(\overline Q\), choose the rational point \(q\)
 supplied in the proof and apply the conclusion over \(k(\overline Q)\) to
@@ -1544,6 +1614,7 @@ the generic point minus \(q\).  Chow localization gives
 Thus its torsion order divides \(D\), with the two factors transposed
 relative to \cite[Definition~1.1 and Lemma~1.3]{ChatzistamatiouLevine}.
 It need not equal \(D\).
+\ReaderScopeEnd%
 
 The coprime-index conclusion is a criterion for future constructions.
 The scroll above illustrates the degree calculation on a rational quotient;
@@ -1559,6 +1630,7 @@ prevents the same quotient criterion from applying.
 \begin{proposition}[Rank-four subtori and descent]
 \label{prop:rank-four-descent}
 \coverage{absent}%
+\uses{thm:torus-quotient}%
 \evidence{cox-rank-four}%
 Suppose that the Galois image on the marked projective Cox model is the full
 group \(I_3\).  The torus \(T_0\) has a unique rank-four \(k\)-subtorus
@@ -1611,6 +1683,7 @@ weights and permutations is recorded in the rank-four certificate.
 Since every weight space is one-dimensional, a sum of five weight spaces
 could descend only if its five weights formed a Galois-stable set.  A union
 of the two orbits has size \(0,4,12\), or \(16\), never five.
+\uses{eq:rank-three-lattice}%
 \end{proof}
 
 This failure concerns descent, rather than the integral basis condition.
@@ -1636,6 +1709,7 @@ Proposition~\ref{prop:tangent-section}. Write
 
 \begin{lemma}[Universal tangent cover]\label{lem:universal-tangent-cover}
 \coverage{absent}%
+\uses{eq:moduli-discriminant,eq:boundary-subspace}%
 \evidence{quartic-del-pezzo-slice-cover}%
 Over an algebraically closed field \(\bar k\) of characteristic zero, for every
 \((a,b)\) with \(\Delta\ne0\), one of the four pairs \((p_i,x_i)\) below
@@ -1649,6 +1723,7 @@ these four opens cover every smooth surface parameter:
  \label{eq:witness-cover}
 \end{equation}
 \end{lemma}
+\ReaderCites{TZ}%
 
 The lemma establishes nonemptiness over the splitting field.
 Proposition~\ref{prop:tangent-section} then imposes the general
@@ -1807,6 +1882,12 @@ AI-assisted material, and assumes responsibility for all content.
 \emergencystretch=1em
 \raggedright
 \begin{thebibliography}{99}
+\bibitem{AKMW} D.~Abramovich, K.~Karu, K.~Matsuki, and J.~W\l odarczyk,
+\emph{Torification and factorization of birational maps},
+J. Amer. Math. Soc. 15 (2002), no.~3, 531--572,
+\href{https://doi.org/10.1090/S0894-0347-02-00396-X}
+{doi:10.1090/S0894-0347-02-00396-X}; arXiv:math/9904135v4.
+
 \bibitem{ACTP} A.~Auel, J.-L.~Colliot-Th\'el\`ene, and R.~Parimala,
 \emph{Universal unramified cohomology of cubic fourfolds containing a plane},
 arXiv:1310.6705,
@@ -1839,7 +1920,9 @@ arXiv:2507.15704v3, 2026,
 
 \bibitem{Manin1966} Yu.~I.~Manin,
 \emph{Rational surfaces over perfect fields},
-Publ. Math. IH\'ES 30 (1966), 55--113,
+Publ. Math. IH\'ES 30 (1966), 55--97 (Russian),
+\href{https://doi.org/10.1007/BF02684356}
+{doi:10.1007/BF02684356}; English summary, 99--113,
 \href{https://doi.org/10.1007/BF02684357}
 {doi:10.1007/BF02684357}.
 
@@ -1866,7 +1949,7 @@ automorphism of order five}, arXiv:1506.05346v3.
 \emph{Mod\`eles de N\'eron et monodromie}, Expos\'e~IX in
 \emph{Groupes de monodromie en g\'eom\'etrie alg\'ebrique, I (SGA~7~I)},
 Lecture Notes in Mathematics 288, Springer, 1972,
-Proposition~2.2.6, Corollary~2.2.7 and Corollary~3.3,
+313--523, Proposition~2.2.6, Corollary~2.2.7, Corollary~3.3 and Theorem~3.6,
 \href{https://library.slmath.org/nonmsri/sga/sga/pdf/sga7-1.pdf}{original scan}.
 
 \bibitem{Snowden} A.~Snowden,

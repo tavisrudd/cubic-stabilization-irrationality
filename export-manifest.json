@@ -1,6 +1,6 @@
 {
-  "content_sha256": "701abfc90af4b40e0b2dadacdeeb034715e05620a085ebd6a3831d2d38d65bd7",
-  "excluded_path_count": 0,
+  "content_sha256": "7b3c25eb36dee6e22fe8b72393db508ac8055fbd850497b3ec8d0a72f00d5af7",
+  "excluded_path_count": 3,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
   "files": [
@@ -88,11 +88,11 @@
       "source_blob": "c0ecc0ba16bd2e4dd3ec0f7591a482e52690b745"
     },
     {
-      "bytes": 519,
+      "bytes": 398,
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "4af4fad48ee1f967f01f6dacc67441da56c2d750a8910968e94cc18a6e8acb5d",
+      "sha256": "7941b322a99aaf1bc43c47f3ca8073385bec82c865d3056b04a3e76974abc328",
       "source_blob": null
     },
     {
@@ -114,22 +114,22 @@
       "source_blob": "7ca0023d380cc2099e75567719f94a6c460fbdb7"
     },
     {
-      "bytes": 211802,
+      "bytes": 213588,
       "mode": "100644",
       "path": "cubic_stabilization_irrationality.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "e43cfe536d88670f5ee76a5b2d0630686f875993cb750a7ed9bf7865a81f5439",
-      "source_blob": "637710d807e1447301c92364f2468f3d235add58"
+      "sha256": "1a9106f0b528439d2f201b56bd35266df24d1e3b1731c41bebe0ff2eb38d067f",
+      "source_blob": "7d16072cb1e372997382f3c788adc91e90eec6d7"
     },
     {
-      "bytes": 86631,
+      "bytes": 90052,
       "mode": "100644",
       "path": "cubic_stabilization_irrationality.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "8a4547c7f6cb1c0c8d3dde0b3b39273cdfbaaebf48f6653de9c768fda42cea0d",
-      "source_blob": "615f761053b31728ac93eab03de35b89a7e88e46"
+      "sha256": "5139fe8cba935715539f48e1a3dc2576a55d33fbcb802543a7e0224334340eb2",
+      "source_blob": "a717d42fcec53bb59e9be8034438dd59983f5119"
     },
     {
       "bytes": 567,
@@ -159,6 +159,51 @@
       "source_blob": "b84d6f34b63f1146275b42a83d37142c55e58ec9"
     },
     {
+      "bytes": 926,
+      "mode": "100644",
+      "path": "interactive/figure.css",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "375af70800106478f234e7b0bb81491df8f9a5b4dc9f5cc4dce7d10ed3ec93e5",
+      "source_blob": "bb138f11cbb1ee389e72f0aeff527b20d37f0c95"
+    },
+    {
+      "bytes": 14056,
+      "mode": "100644",
+      "path": "interactive/figure.js",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "382b7015e8cce8951fceabf949f4b5b9294a039c461911af6c9fe76a65210313",
+      "source_blob": "3bcd02bc6cf4e0ac6280ac9dacf6ba3421d2655a"
+    },
+    {
+      "bytes": 87443,
+      "mode": "100644",
+      "path": "notation/symbols.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "e6eb615ee871511fda2ec934417dc6666078fdd5e5efc07a2af7b83c08777505",
+      "source_blob": "2baabefcf8bb6f295929243cd8444deac3877146"
+    },
+    {
+      "bytes": 5207,
+      "mode": "100644",
+      "path": "overview.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "153618ce727f2a64b29270712ec7dfb566b859153a6099cf040aca2303861ff7",
+      "source_blob": "30b345cfb9810b2803a3c3cabb2f0348d8b05abd"
+    },
+    {
+      "bytes": 1755,
+      "mode": "100644",
+      "path": "reader-annotations.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4f43baf6581ea30075e343a3bafb6328b751c1ca16d27b322fb1e81a150cabc6",
+      "source_blob": "c796ff84e2b0987f81e6293b1f1af315dfecd30e"
+    },
+    {
       "bytes": 253553,
       "mode": "100644",
       "path": "references/one-stabilization-september-2026.pdf",
@@ -166,6 +211,15 @@
       "role": "release-output",
       "sha256": "6d22e150d28926981792e02bf30fe3bdf950b33bdb636b1f48676c9bd5a8bc6e",
       "source_blob": "f9af57e7c9560019ca5874ff9d51f376f43d0853"
+    },
+    {
+      "bytes": 1856,
+      "mode": "100644",
+      "path": "release-history.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "caa4242edcd47118696103984d7cafe9bbc2b40a3539869bd7245e95d7388735",
+      "source_blob": "e5da2b9537bbb68aa051aaeec3813d430bdc85df"
     },
     {
       "bytes": 642,
@@ -213,13 +267,13 @@
       "source_blob": "865011d81357c034cea5774b284d0584adce1997"
     },
     {
-      "bytes": 16262,
+      "bytes": 16333,
       "mode": "100644",
       "path": "verification/claim-map.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "634f621bb22a37538f8d72d8db9b34fd8d37b6a09876744d15d4b46cc36e130d",
-      "source_blob": "edbad7fcc1c2377959086f2c214b0ecdcfa4f268"
+      "sha256": "d0a50a11dd1869e568f640d469724bd217cb9eadb3d7a4006a00bd4c87d11315",
+      "source_blob": "ff0a1841f4db3f4aa2d7d9058ed1462ecec4e73a"
     },
     {
       "bytes": 6345,
@@ -294,13 +348,13 @@
       "source_blob": "1a96f6bb8616b552e05d3576a9856c5891c4d8dd"
     },
     {
-      "bytes": 16813,
+      "bytes": 19689,
       "mode": "100644",
       "path": "verification/imported-sources.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "1ba652a7eca055a1714fdc35e975b2a5b85178d44447ae0d55aa534d0f125597",
-      "source_blob": "5313761918b94eb4244279bbfeec068bcfbbea92"
+      "sha256": "d99340134bfe867c5e2aa6eb6f78909db9b495144e7f88a87a1a214d18463942",
+      "source_blob": "94e1c7abb97492a14fcaa933e652327b98bc3e22"
     },
     {
       "bytes": 596,

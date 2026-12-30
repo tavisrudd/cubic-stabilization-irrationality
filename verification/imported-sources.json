@@ -101,12 +101,12 @@
     "conventions": [
       {
         "aspect": "domain",
-        "matched": "The contracted surface has degree at least five, characteristic zero, and a rational point.",
+        "matched": "Contracting a Galois-stable set of disjoint exceptional curves on the nonminimal quartic surface gives a del Pezzo surface of degree at least five; the image of the given k-point is a k-point on it.",
         "requirement": "Theorem 2.1 applies to a del Pezzo surface of degree at least five with a rational point."
       }
     ],
-    "pinpoint": "Theorem 2.1",
-    "used": "A nonminimal quartic del Pezzo surface with a rational point is birational to a rational del Pezzo surface of degree at least five."
+    "pinpoint": "Theorem 2.1 (checked in the author version of 13 July 2012, p. 8)",
+    "used": "A del Pezzo surface of degree at least five over k with a k-point is k-rational. The contraction of a nonminimal quartic surface to such a surface is a step of this paper, not of the source."
   },
   "kuznetsov-partner-correspondence": {
     "citation": "KuznetsovV14",
@@ -135,12 +135,17 @@
     "conventions": [
       {
         "aspect": "domain",
-        "matched": "The paper works in characteristic zero, hence over a perfect field.",
-        "requirement": "The stable-permutation obstruction is used for a stably rational geometrically rational surface over a perfect field."
+        "matched": "The paper works in characteristic zero with a smooth quartic del Pezzo surface. It is geometrically rational, so numerical classes and the geometric Picard lattice agree.",
+        "requirement": "k is perfect and both surfaces are proper and regular over k. The module N(F) is the group of divisor classes on the geometric surface up to numerical equivalence."
+      },
+      {
+        "aspect": "stabilization",
+        "matched": "Cited only for the surface case. The passage to S x P^m is proved in the text from weak factorization over k; see the record weak-factorization.",
+        "requirement": "Theorem 2.2 compares surfaces and says nothing about S x P^m."
       }
     ],
-    "pinpoint": "Theorem 2.2 for birational surfaces; the stable-rational consequence is recalled by Tschinkel--Zhang immediately before Proposition 4.1 and included in Corollary 4.3",
-    "used": "Stable rationality implies that the geometric Picard lattice is stably permutation."
+    "pinpoint": "Theorem 2.2, p. 67 (English summary p. 103), for birational surfaces. The stable form is stated without proof by Tschinkel--Zhang, arXiv:2608.20029v2, immediately before Proposition 4.1, and is part of Corollary 4.3.",
+    "used": "Birational smooth proper geometrically rational k-surfaces have geometric Picard lattices that become isomorphic after adding permutation lattices. Named as the surface case of the comparison that the paper proves for S x P^m."
   },
   "popov-invariant-fields": {
     "citation": "Popov",
@@ -292,12 +297,17 @@
         "requirement": "The universal torsor has a k-point."
       },
       {
+        "aspect": "character lattice",
+        "matched": "This is the hypothesis on Pic of the surface in the two-variable theorem.",
+        "requirement": "Remark 2.2 assumes that the character lattice of the N\u00e9ron\u2013Severi torus is stably permutation; this gives H1(K,T)=0 for every field K/k."
+      },
+      {
         "aspect": "framing",
         "matched": "The proof translates a generic rational section before quotienting first by the anticanonical scalar and then by the rank-three subtorus.",
         "requirement": "Remark 2.2 gives splitting over the function field for the N\u00e9ron\u2013Severi torus; equivariance is supplied by translation."
       }
     ],
-    "pinpoint": "Lemma 2.1, Remark 2.2, Corollary 3.5, and the Cox embedding at the start of Section 3",
+    "pinpoint": "arXiv:2608.20029v2, Lemma 2.1, Remark 2.2, Corollary 3.5 with its proof, and the embedding (3.4)--(3.5) over k in the proof of Theorem 3.4",
     "used": "Existence of the pointed universal torsor, density of rational points, generic splitting, and its dense-open Cox embedding."
   },
   "tz-type-classification": {
@@ -312,21 +322,43 @@
         "aspect": "framing",
         "matched": "Weyl conjugation is treated as a change of Cox marking.",
         "requirement": "Types I0, I1, and I2 occur as subgroups of I3 only up to conjugacy in W(D5)."
+      },
+      {
+        "aspect": "direction",
+        "matched": "For the uniform family the image lies in the I3 group, and a stably permutation lattice stays so on restriction to a subgroup; for the two cubic series the types are I1 and I3.",
+        "requirement": "Lemma 4.2 deduces a stably permutation lattice from condition (H1), or from one of the four types."
       }
     ],
-    "pinpoint": "Proposition 4.1 and Lemma 4.2",
-    "used": "Reduction of the minimal case to the four Galois-image types and subgroup containment."
+    "pinpoint": "arXiv:2608.20029v2, Proposition 4.1 and Lemma 4.2 with its proof",
+    "used": "Reduction of the minimal case to the four Galois-image types; containment of types I0, I1 and I2 in I3 up to conjugacy; and, by Lemma 4.2, the Picard lattice is stably permutation exactly when condition (H1) holds, in particular for each of the four types and their subgroups."
   },
   "voskresenskii-rank-two": {
     "citation": "Voskresenskii1967",
     "conventions": [
       {
         "aspect": "domain",
-        "matched": "The residual actor is a two-dimensional algebraic torus over k.",
-        "requirement": "The theorem concerns algebraic tori of dimension two over their field of definition."
+        "matched": "The residual torus is a two-dimensional torus over k, and k has characteristic zero.",
+        "requirement": "The torus has dimension two and is defined over k; the source assumes throughout that k has characteristic zero."
       }
     ],
-    "pinpoint": "main theorem",
+    "pinpoint": "Theorem 2, p. 695 of the English translation",
     "used": "Every two-dimensional algebraic torus is rational."
+  },
+  "weak-factorization": {
+    "citation": "AKMW",
+    "conventions": [
+      {
+        "aspect": "domain",
+        "matched": "k has characteristic zero, and S x P^m and P^(m+2) are smooth projective k-varieties.",
+        "requirement": "Complete nonsingular algebraic spaces over an arbitrary field of characteristic zero; the intermediate spaces are projective over one of the two ends."
+      },
+      {
+        "aspect": "centres",
+        "matched": "Components of codimension one are dropped, since blowing them up changes nothing. Galois permutes the remaining geometric components, so a blowup adds a permutation lattice.",
+        "requirement": "Centres are smooth and need not be irreducible."
+      }
+    ],
+    "pinpoint": "arXiv:math/9904135v4, Theorem 0.3.1, case (1), and Remarks 1 and 2 after it",
+    "used": "A birational map between smooth projective k-varieties factors over k into blowups and blowdowns with smooth centres."
   }
 }
