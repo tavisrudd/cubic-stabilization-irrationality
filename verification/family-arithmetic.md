@@ -74,8 +74,5 @@ registry records their hypotheses and how they match the manuscript.
   applies to conjugate S-unit pairs of rank 1+|S_L|. The finite-place set is
   finite, and x=y is excluded before recovering the parameter.
 
-The exact source passages were checked at partial reading depth, not by
-claiming cover-to-cover audits. In particular the SGA statements were checked
-against the original scanned pages. These checks establish the stated source
-interfaces, not an exhaustive priority search or independent reproving of
-the imported theorems.
+The imported theorems are used as stated in these sources and are not
+reproved here.

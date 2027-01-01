@@ -29,7 +29,7 @@
     "intermediate Jacobians",
     "potential toric rank"
   ],
-  "notes": "Correspondence: tavisrudd@damnsimple.com. Main source: cubic_stabilization_irrationality.tex; manuscript PDF: cubic_stabilization_irrationality.pdf. Reproduce the manuscript and exact certificate with `nix develop --command make check`.",
+  "notes": "Correspondence: tavisrudd@damnsimple.com. Main source: cubic_stabilization_irrationality.tex; manuscript PDF: cubic_stabilization_irrationality.pdf. Reproduce the manuscript and exact certificate with `nix develop path:./toolchain --command make check`.",
   "related_identifiers": [
     {
       "identifier": "https://doi.org/10.48550/arXiv.2608.20029",
